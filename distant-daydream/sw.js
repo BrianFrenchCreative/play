@@ -1,8 +1,8 @@
-const CACHE_NAME = "distant-daydream-f82c6a3c";
+const CACHE_NAME = "distant-daydream-2bd9f5f5";
 const PRECACHE_URLS = [
   "./",
   "./assets/index-BdfnW0xC.css",
-  "./assets/index-Dcy6ibSw.js",
+  "./assets/index-D76TVGQD.js",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
