@@ -1,0 +1,372 @@
+@charset "utf-8";
+
+/* Theme Tokens & Variables */
+:root,
+[data-theme="light"] {
+    --primary: #237899;
+    --secondary: #222222;
+    --muted: rgba(167, 167, 167, 0.1);
+    --muted-surface: #f3f4f6;
+    --muted-darker: #4b5563;
+    --text: #424242;
+    --heading: #1a1a1a;
+    --background: #f9fafb;
+    --background-default: #f9fafb;
+    --border-color: #e5e7eb;
+    --card-bg: #ffffff;
+    --card-border: #e5e7eb;
+    --card-shadow: rgba(0, 0, 0, 0.08);
+    --card-hover-shadow: rgba(0, 0, 0, 0.12);
+    --card-hover-border: rgba(35, 120, 153, 0.35);
+    --focus-color: #333333;
+    --nav-frost-bg: rgba(255, 255, 255, 0.75);
+    --nav-frost-border: rgba(0, 0, 0, 0.05);
+    --frost-btn-bg: rgba(255, 255, 255, 0.65);
+    --frost-btn-border: rgba(0, 0, 0, 0.1);
+    --frost-btn-hover-bg: rgba(255, 255, 255, 0.9);
+    --tag-bg: #f3f4f6;
+    --tag-text: #525252;
+}
+
+[data-theme="dark"] {
+    --primary: #3eaad4;
+    --secondary: #e0e0e0;
+    --muted: rgba(255, 255, 255, 0.08);
+    --muted-surface: #282828;
+    --muted-darker: #a0a0a0;
+    --text: #b0b0b0;
+    --heading: #f0f0f0;
+    --background: #121212;
+    --background-default: #1c1c1c;
+    --border-color: rgba(255, 255, 255, 0.12);
+    --card-bg: #242424;
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-shadow: rgba(0, 0, 0, 0.28);
+    --card-hover-shadow: rgba(0, 0, 0, 0.45);
+    --card-hover-border: #9b51e0;
+    --focus-color: #9b51e0;
+    --nav-frost-bg: rgba(20, 20, 20, 0.75);
+    --nav-frost-border: rgba(255, 255, 255, 0.08);
+    --frost-btn-bg: linear-gradient(135deg, rgba(80, 80, 80, 0.5) 0%, rgba(20, 20, 20, 0.35) 100%);
+    --frost-btn-border: rgba(255, 255, 255, 0.18);
+    --frost-btn-hover-bg: rgba(255, 255, 255, 0.12);
+    --tag-bg: rgba(255, 255, 255, 0.08);
+    --tag-text: rgba(255, 255, 255, 0.8);
+}
+
+/* Base & Typography */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5625;
+    color: var(--text);
+    background-color: var(--background-default);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+    background: rgba(74, 80, 156, 1);
+    color: #ffffff;
+    text-shadow: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 4px;
+}
+
+.container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Sticky Frosted Header */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--nav-frost-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--nav-frost-border);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.header-inner {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.brand {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--heading);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    border-radius: 6px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.portfolio-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 500px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--muted-darker);
+    background: var(--frost-btn-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--frost-btn-border);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.portfolio-link:hover {
+    color: var(--heading);
+    background: var(--frost-btn-hover-bg);
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+    background-color: var(--muted);
+    color: var(--primary);
+}
+
+.theme-icon-sun {
+    display: none;
+}
+
+.theme-icon-moon {
+    display: inline-block;
+}
+
+[data-theme="dark"] .theme-icon-moon {
+    display: none;
+}
+
+[data-theme="dark"] .theme-icon-sun {
+    display: inline-block;
+    color: #ffffff;
+}
+
+/* Main Content & Intro */
+main {
+    flex: 1;
+    padding: 56px 0 80px;
+}
+
+.intro {
+    margin-bottom: 40px;
+}
+
+.intro h1 {
+    font-size: clamp(2.25rem, 5vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--heading);
+    margin: 0 0 12px;
+}
+
+.intro-lead {
+    font-size: 1.05rem;
+    color: var(--muted-darker);
+    margin: 0;
+    max-width: 56ch;
+}
+
+/* Modular Game Grid & Cards */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.game-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px;
+    border-radius: 24px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 4px 12px var(--card-shadow);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.25s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--card-hover-border);
+    box-shadow: 0 12px 28px var(--card-hover-shadow);
+}
+
+.game-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.game-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.game-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.game-title {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--heading);
+    margin: 0;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+}
+
+.game-arrow {
+    color: var(--muted-darker);
+    flex-shrink: 0;
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.game-card:hover .game-arrow {
+    transform: translateX(4px);
+    color: var(--primary);
+}
+
+.game-desc {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.game-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 12px;
+    border-radius: 500px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    background-color: var(--tag-bg);
+    color: var(--tag-text);
+}
+
+/* Footer */
+.site-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 24px 0;
+    font-size: 0.8rem;
+    color: var(--muted-darker);
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    main {
+        padding: 36px 0 56px;
+    }
+
+    .game-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .game-card {
+        padding: 22px;
+        border-radius: 20px;
+    }
+
+    .game-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .game-card:hover,
+    .game-card:hover .game-arrow {
+        transform: none !important;
+    }
+}
