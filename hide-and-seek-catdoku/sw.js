@@ -1,13 +1,13 @@
 const CACHE_PREFIX = 'hide-and-seek-catdoku-';
-const CACHE_NAME = 'hide-and-seek-catdoku-81d565657c';
+const CACHE_NAME = 'hide-and-seek-catdoku-3fb442c066';
 const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./assets/index-C1SAbKvz.js",
   "./assets/index-Cj8SYUCi.css",
+  "./assets/index-hOaj6zqv.js",
   "./assets/puzzleWorker-BMqAKGtW.js",
-  "./assets/web-fWYVk-N9.js",
+  "./assets/web-DQ6T_PoA.js",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
